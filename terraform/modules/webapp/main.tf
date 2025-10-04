@@ -87,7 +87,6 @@ resource "azurerm_application_insights" "app_insights" {
   workspace_id        = var.log_analytics_workspace_id
   
   tags = merge(var.tags, {
-    environment = var.environment
     managed_by  = "terraform"
   })
 }
@@ -114,7 +113,8 @@ resource "azurerm_monitor_diagnostic_setting" "web_app_diag" {
     category = "AppServiceAuditLogs"
   }
 
-  enabled_metric {
+  metric {
     category = "AllMetrics"
+    enabled  = true
   }
 }

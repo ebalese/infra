@@ -39,4 +39,5 @@ module "subnet" {
   resource_group_name  = module.resource_group.name
   virtual_network_name = module.vnet.name
   address_prefixes     = each.value.address_prefixes
+  delegations          = try(each.value.delegations, [])
 }

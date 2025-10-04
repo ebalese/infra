@@ -22,20 +22,23 @@ variable "address_space" {
 variable "dns_servers" {
   description = "Optional DNS servers for the VNet"
   type        = list(string)
-  default     = []
 }
 
 variable "subnets" {
   description = "List of subnets to create (role-based naming)"
   type = list(object({
-    role             = string # e.g., "app", "db", "gw"
+    role             = string  # e.g., "app", "db", "gw"
     address_prefixes = list(string)
+    delegations = optional(list(object({
+      name    = string
+      service = string
+      actions = list(string)
+    })), [])
   }))
   default = []
 }
 
 variable "tags" {
-  description = "Common tags"
   type        = map(string)
   default     = {}
 }

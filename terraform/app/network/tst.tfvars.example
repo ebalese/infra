@@ -13,7 +13,18 @@ dns_servers = []
 
 subnets = [
   { role = "app", address_prefixes = ["10.30.1.0/24"] },
-  { role = "db",  address_prefixes = ["10.30.2.0/24"] }
+  {
+    role = "db",
+    address_prefixes = ["10.30.2.0/24"],
+    delegations = [{
+      name    = "pgflex-delegation",
+      service = "Microsoft.DBforPostgreSQL/flexibleServers",
+      actions = [
+        "Microsoft.Network/virtualNetworks/subnets/join/action",
+        "Microsoft.Network/virtualNetworks/subnets/prepareNetworkPolicies/action"
+      ]
+    }]
+  }
 ]
 
 tags = {
