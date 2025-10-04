@@ -1,0 +1,28 @@
+# Subscription (optional if using Azure CLI default)
+subscription_id = "00000000-0000-0000-0000-000000000000"
+
+# Naming context
+app_name    = "lbsite"
+environment = "tst"
+sequence    = "001"
+location    = "westeurope"
+
+# App Service Plan
+app_service_plan_sku = "B1"
+
+# Web app runtime (example)
+runtime_stack = {
+  node_version = "18-lts"
+}
+
+container_port = "80"
+app_settings   = {}
+
+tags = {
+  environment = "tst"
+  managed_by  = "terraform"
+}
+
+# Postgres admin credentials (required)
+pg_admin_login    = "pgadmin"
+pg_admin_password = "REPLACE_WITH_STRONG_PASSWORD"
