@@ -29,3 +29,6 @@ terraform.rc
 
 # Ignore example tfplan files
 *.tfplan
+
+# Ignore terraform lock files
+*.lock.hcl
