@@ -1,8 +1,21 @@
-# Call the resource group module
-module "resource_group" {
-  source = "../../modules/rg"
+# Load existing Resource Group
+data "azurerm_resource_group" "rg" {
+  name = var.resource_group_name
+}
 
-  resource_group_name = var.resource_group_name
-  location           = var.location
-  tags               = var.tags
+# Key Vault for platform
+module "keyvault" {
+  source = "../../modules/keyvault"
+
+  name                = var.name
+  resource_group_name = data.azurerm_resource_group.rg.name
+  location            = var.location
+
+  sku_name                  = "standard"
+  enable_rbac_authorization = true
+  purge_protection_enabled  = true
+
+  secrets = var.secrets
+
+  tags = var.tags
 }

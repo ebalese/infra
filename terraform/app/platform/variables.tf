@@ -23,3 +23,19 @@ variable "tags" {
     app_name    = "myapp"
   }
 }
+
+variable "name" {
+  description = "Name used for platform resources (e.g., Key Vault)"
+  type        = string
+}
+
+variable "secrets" {
+  description = "List of secrets to create in the Key Vault"
+  type = list(object({
+    name         = string
+    value        = string
+    content_type = optional(string)
+    tags         = optional(map(string))
+  }))
+  default = []
+}
