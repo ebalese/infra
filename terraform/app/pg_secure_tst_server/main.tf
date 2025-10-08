@@ -15,6 +15,17 @@ data "azurerm_subnet" "subnet" {
   resource_group_name  = data.azurerm_resource_group.rg.name
 }
 
+# Key Vault lookup and secret retrieval
+data "azurerm_key_vault" "kv" {
+  name                = var.key_vault_name
+  resource_group_name = data.azurerm_resource_group.rg.name
+}
+
+data "azurerm_key_vault_secret" "pg_admin" {
+  name         = var.pg_admin_secret_name
+  key_vault_id = data.azurerm_key_vault.kv.id
+}
+
 # Secure PostgreSQL Flexible Server in delegated subnet
 resource "azurerm_postgresql_flexible_server" "server" {
   name                = var.pg_server_name
@@ -22,7 +33,7 @@ resource "azurerm_postgresql_flexible_server" "server" {
   location            = data.azurerm_resource_group.rg.location
 
   administrator_login    = var.pg_admin_login
-  administrator_password = var.pg_admin_password
+  administrator_password = data.azurerm_key_vault_secret.pg_admin.value
 
   version                       = var.server_version
   sku_name                      = var.sku_name

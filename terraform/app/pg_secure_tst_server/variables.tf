@@ -23,12 +23,6 @@ variable "pg_admin_login" {
   type        = string
 }
 
-variable "pg_admin_password" {
-  description = "PostgreSQL admin password"
-  type        = string
-  sensitive   = true
-}
-
 variable "server_version" {
   description = "PostgreSQL version"
   type        = string
@@ -75,10 +69,21 @@ variable "subscription_id" {
   description = "Azure Subscription ID (optional)"
   type        = string
   default     = null
-}   
+}
 
-variable location {
+variable "location" {
   description = "Azure region"
   type        = string
   default     = "westeurope"
+}
+
+# Key Vault integration to fetch admin password
+variable "key_vault_name" {
+  description = "Key Vault name containing the PostgreSQL admin password secret"
+  type        = string
+}
+
+variable "pg_admin_secret_name" {
+  description = "Secret name in Key Vault for the PostgreSQL admin password"
+  type        = string
 }
