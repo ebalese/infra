@@ -41,3 +41,18 @@ module "subnet" {
   address_prefixes     = each.value.address_prefixes
   delegations          = try(each.value.delegations, [])
 }
+
+# Private DNS zone for Postgres and link to VNet
+module "private_dns_postgres" {
+  source = "../../modules/private_dns"
+
+  zone_name           = "privatelink.postgres.database.azure.com"
+  resource_group_name = module.resource_group.name
+  virtual_network_id  = module.vnet.id
+
+  tags = merge(var.tags, {
+    environment = var.environment
+    app_name    = var.app_name
+    managed_by  = "terraform"
+  })
+}

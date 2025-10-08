@@ -27,7 +27,7 @@ variable "dns_servers" {
 variable "subnets" {
   description = "List of subnets to create (role-based naming)"
   type = list(object({
-    role             = string  # e.g., "app", "db", "gw"
+    role             = string # e.g., "app", "db", "gw"
     address_prefixes = list(string)
     delegations = optional(list(object({
       name    = string
@@ -39,6 +39,6 @@ variable "subnets" {
 }
 
 variable "tags" {
-  type        = map(string)
-  default     = {}
+  type    = map(string)
+  default = {}
 }
